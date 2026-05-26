@@ -1,31 +1,79 @@
+const firstNameInput = document.getElementById('firstName');
+const lastNameInput = document.getElementById('lastName');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const confirmPasswordInput = document.getElementById('confirmPassword');
 
-function myFunction(){
-    document.getElementById("demo").innerHTML = "This is a new line of text.";
-    window.alert("Hello, ABDULHAMID");
-    alert("This is an alert box.");
-}
-console.log("This is a message in the console.");
+firstNameInput.addEventListener('input', validateFirstName);
+lastNameInput.addEventListener('input', validateLastName);
+emailInput.addEventListener('input', validateEmail);
+passwordInput.addEventListener('input', validatePassword);
+confirmPasswordInput.addEventListener('input', validateConfirmPassword);
 
-console.log((5 + 3) * 2); // This will calculate the expression and return 16
-// freecode camp javascript lesson
+    function validateFirstName() {
+        const firstName = firstNameInput.value.trim();
+        if (firstName === '') {
+            setError(firstNameInput, 'First name is required');
+        } else {
+            clearError(firstNameInput);
+        }
+    }
 
-var myName = "ABDULHAMID";
-var myAge = 30;
-var isStudent = true;
-console.log(myName); // Output: ABDULHAMID
-console.log(myAge); // Output: 30
-console.log(isStudent); // Output: true
+    function validateLastName() {
+        const lastName = lastNameInput.value.trim();
+        if (lastName === '') {
+            setError(lastNameInput, 'Last name is required');
+        } else {
+            clearError(lastNameInput);
+        }
+    }
 
+    function validateEmail() {
+        const email = emailInput.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '') {
+            setError(emailInput, 'Email is required');
+        } else if (!emailPattern.test(email)) {
+            setError(emailInput, 'Please enter a valid email address');
+        } else {
+            clearError(emailInput);
+        }
+    }
 
-let myStr = `i am a \"double quoted\" string inside \"double quotes\".`;
-console.log(myStr); // Output: i am a "double quoted" string inside "double quotes".
+    function validatePassword() {
+        const password = passwordInput.value.trim();
+        if (password === '') {
+            setError(passwordInput, 'Password is required');
+        } else if (password.length < 6) {
+            setError(passwordInput, 'Password must be at least 6 characters long');
+        } else {
+            clearError(passwordInput);
+        }
+    }
 
-let fistName = "ABDULHAMID";
-let lastName = "Musembi";
-let fullName = fistName + " " + lastName;
-console.log(fullName); // Output: ABDULHAMID Musembi
-let a = 5;
-let b = 10;
-let sum = a + b;
-console.log(sum); // Output: 15
+    function validateConfirmPassword() {
+        const password = passwordInput.value.trim();
+        const confirmPassword = confirmPasswordInput.value.trim();
+        if (confirmPassword === '') {
+            setError(confirmPasswordInput, 'Please confirm your password');
+        } else if (confirmPassword !== password) {
+            setError(confirmPasswordInput, 'Passwords do not match');
+        } else {
+            clearError(confirmPasswordInput);
+        }
+    }
+
+    function setError(input, message) {
+        const parent = input.parentElement;
+        const label = parent.querySelector('label');
+        label.textContent = message;
+        label.style.color = '#ff0000';
+    }
+
+    function clearError(input) {
+        const parent = input.parentElement;
+        const label = parent.querySelector('label');
+        label.textContent = '';
+    }
+
 
