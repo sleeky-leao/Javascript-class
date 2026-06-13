@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    background: url(./pexels-jplenio-1632786.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    
+}
+h1{
+    text-align: center;
+    margin-top: 40px;
+    color: antiquewhite;
+    font-size: 50px;
+}
+p{
+    text-align: center;
+    margin-top: 50px;
+    line-height: 30px;
+    color: antiquewhite;
+    font-size: 17px;
+    font-style: oblique;
+    font-display: fallback;
+    font-variant: small-caps;
+    flex-shrink: initial;
+    text-wrap: initial;
+}
